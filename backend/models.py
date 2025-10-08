@@ -4,25 +4,6 @@ from datetime import datetime
 from bson import ObjectId
 import uuid
 
-class PyObjectId(ObjectId):
-    @classmethod
-    def __get_pydantic_core_schema__(cls, source_type, handler):
-        from pydantic_core import core_schema
-        return core_schema.with_info_plain_validator_function(
-            cls.validate,
-            serialization=core_schema.to_string_ser_schema(),
-        )
-
-    @classmethod
-    def validate(cls, v, info=None):
-        if isinstance(v, ObjectId):
-            return str(v)
-        if isinstance(v, str):
-            if ObjectId.is_valid(v):
-                return v
-            raise ValueError("Invalid ObjectId")
-        raise ValueError("Invalid ObjectId")
-
 # User Models
 class UserBase(BaseModel):
     student_id: str = Field(..., alias="studentId")
