@@ -131,24 +131,23 @@ class Announcement(AnnouncementBase):
 # Message Models
 class MessageBase(BaseModel):
     thread_id: str = Field(alias="threadId")
-    from_user: PyObjectId = Field(alias="from")
-    to_user: PyObjectId = Field(alias="to")
+    from_user: str = Field(alias="from")
+    to_user: str = Field(alias="to")
     content: str
     course: str
     is_read: bool = Field(False, alias="isRead")
 
 class MessageCreate(BaseModel):
-    to_user: PyObjectId = Field(alias="to")
+    to_user: str = Field(alias="to")
     content: str
     course: str
 
 class Message(MessageBase):
-    id: PyObjectId = Field(default_factory=PyObjectId, alias="_id")
+    id: str = Field(default_factory=lambda: str(ObjectId()), alias="_id")
     created_at: datetime = Field(default_factory=datetime.utcnow, alias="createdAt")
 
     class Config:
         allow_population_by_field_name = True
-        arbitrary_types_allowed = True
         json_encoders = {ObjectId: str}
 
 # Schedule Models
