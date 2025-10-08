@@ -5,15 +5,15 @@ from datetime import datetime, timedelta
 from bson import ObjectId
 import os
 
-from .database import get_database
-from .models import (
+from database import get_database
+from models import (
     User, UserCreate, UserUpdate, Class, ClassCreate, ClassUpdate,
     Assignment, AssignmentCreate, AssignmentUpdate, Announcement, 
     AnnouncementCreate, AnnouncementUpdate, Message, MessageCreate,
     Schedule, ScheduleCreate, DashboardStats, DashboardActivity,
     ActivityItem, LoginRequest, Token
 )
-from .auth import authenticate_user, create_access_token, get_current_user
+from auth import authenticate_user, create_access_token, get_current_user
 
 # Create router
 router = APIRouter()
