@@ -27,14 +27,13 @@ class UserUpdate(BaseModel):
     mentor: Optional[str] = None
 
 class User(UserBase):
-    id: PyObjectId = Field(default_factory=PyObjectId, alias="_id")
-    enrolled_classes: List[PyObjectId] = Field(default=[], alias="enrolledClasses")
+    id: str = Field(default_factory=lambda: str(ObjectId()), alias="_id")
+    enrolled_classes: List[str] = Field(default=[], alias="enrolledClasses")
     created_at: datetime = Field(default_factory=datetime.utcnow, alias="createdAt")
     updated_at: datetime = Field(default_factory=datetime.utcnow, alias="updatedAt")
 
     class Config:
         allow_population_by_field_name = True
-        arbitrary_types_allowed = True
         json_encoders = {ObjectId: str}
 
 # Class Models
