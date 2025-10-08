@@ -58,13 +58,12 @@ class ClassUpdate(BaseModel):
     status: Optional[str] = None
 
 class Class(ClassBase):
-    id: PyObjectId = Field(default_factory=PyObjectId, alias="_id")
-    enrolled_students: List[PyObjectId] = Field(default=[], alias="enrolledStudents")
+    id: str = Field(default_factory=lambda: str(ObjectId()), alias="_id")
+    enrolled_students: List[str] = Field(default=[], alias="enrolledStudents")
     created_at: datetime = Field(default_factory=datetime.utcnow, alias="createdAt")
 
     class Config:
         allow_population_by_field_name = True
-        arbitrary_types_allowed = True
         json_encoders = {ObjectId: str}
 
 # Assignment Models
