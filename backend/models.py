@@ -120,13 +120,12 @@ class AnnouncementUpdate(BaseModel):
     is_pinned: Optional[bool] = Field(None, alias="isPinned")
 
 class Announcement(AnnouncementBase):
-    id: PyObjectId = Field(default_factory=PyObjectId, alias="_id")
-    read_by: List[PyObjectId] = Field(default=[], alias="readBy")
+    id: str = Field(default_factory=lambda: str(ObjectId()), alias="_id")
+    read_by: List[str] = Field(default=[], alias="readBy")
     created_at: datetime = Field(default_factory=datetime.utcnow, alias="createdAt")
 
     class Config:
         allow_population_by_field_name = True
-        arbitrary_types_allowed = True
         json_encoders = {ObjectId: str}
 
 # Message Models
