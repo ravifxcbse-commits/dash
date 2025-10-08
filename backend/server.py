@@ -76,6 +76,7 @@ app.include_router(api_routes_router, prefix="/api")
 def get_current_database():
     return db
 
+# Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
