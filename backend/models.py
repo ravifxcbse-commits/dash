@@ -68,7 +68,7 @@ class Class(ClassBase):
 
 # Assignment Models
 class AssignmentSubmission(BaseModel):
-    student: PyObjectId
+    student: str
     status: str = "Pending"  # "Pending", "Submitted"
     submitted_at: Optional[datetime] = Field(None, alias="submittedAt")
     file_url: Optional[str] = Field(None, alias="fileUrl")
@@ -76,7 +76,7 @@ class AssignmentSubmission(BaseModel):
 class AssignmentBase(BaseModel):
     title: str
     description: str
-    course: PyObjectId
+    course: str
     due_date: datetime = Field(alias="dueDate")
     priority: str = "Medium"  # "High", "Medium", "Low"
 
@@ -90,13 +90,12 @@ class AssignmentUpdate(BaseModel):
     priority: Optional[str] = None
 
 class Assignment(AssignmentBase):
-    id: PyObjectId = Field(default_factory=PyObjectId, alias="_id")
+    id: str = Field(default_factory=lambda: str(ObjectId()), alias="_id")
     submissions: List[AssignmentSubmission] = Field(default=[])
     created_at: datetime = Field(default_factory=datetime.utcnow, alias="createdAt")
 
     class Config:
         allow_population_by_field_name = True
-        arbitrary_types_allowed = True
         json_encoders = {ObjectId: str}
 
 # Announcement Models
